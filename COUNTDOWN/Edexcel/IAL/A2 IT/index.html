@@ -1,83 +1,1410 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Countdown to Edexcel IAL IT Unit 3</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COUNTDOWN TO EDEXCEL IAL IT UNIT 3 // HAUNTED CONTAINMENT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Distressed, Horror, and Corrupted Terminal Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Rubik+Wet+Paint&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+
   <style>
-    body {
-      font-family: 'Impact', sans-serif;
-      text-align: center;
-      background: linear-gradient(black, #111);
-      color: #ff0000;
+    :root {
+      --blood-bright: #ff0808;
+      --blood-mid: #990000;
+      --blood-dark: #420000;
+      --void-black: #030000;
+      --spectral-cyan: rgba(120, 220, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--void-black);
+      color: #e2d8d8;
+      font-family: 'Share Tech Mono', monospace;
+      overflow-x: hidden;
+      position: relative;
+      cursor: crosshair;
+    }
+
+    /* Creeping Crimson Vignette */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background: radial-gradient(
+        circle at center,
+        transparent 26%,
+        rgba(48, 0, 0, 0.74) 72%,
+        rgba(3, 0, 0, 0.99) 100%
+      );
+      box-shadow: inset 0 0 140px rgba(155, 0, 0, 0.68);
+      animation: creepingDread 5.5s infinite ease-in-out;
+    }
+
+    @keyframes creepingDread {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.92;
+      }
+      50% {
+        transform: scale(1.045);
+        opacity: 1;
+      }
+    }
+
+    /* CRT Scanlines & RGB Chromatic Shift */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.54) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.015), rgba(0, 140, 255, 0.045));
+      background-size: 100% 3px, 6px 100%;
+    }
+
+    /* Animated SVG Film Grain */
+    .film-grain {
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 42;
+      opacity: 0.095;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      animation: grainShift 0.2s steps(4) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-4%, 3%); }
+      50% { transform: translate(3%, -3%); }
+      75% { transform: translate(-2%, -4%); }
+      100% { transform: translate(4%, 2%); }
+    }
+
+    /* Cursor Red Flashlight Aura */
+    #cursor-aura {
+      position: fixed;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 15;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(
+        circle,
+        rgba(185, 0, 0, 0.18) 0%,
+        rgba(95, 0, 0, 0.07) 45%,
+        transparent 70%
+      );
+      mix-blend-mode: screen;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Typography & Chromatic Aberration */
+    .font-nosifer { font-family: 'Nosifer', cursive; }
+    .font-wet { font-family: 'Rubik Wet Paint', cursive; }
+    .font-vt { font-family: 'VT323', monospace; }
+
+    .chromatic-text {
+      text-shadow:
+        -2px 0 1px rgba(255, 0, 40, 0.78),
+        2px 0 1px rgba(0, 220, 255, 0.48),
+        0 0 18px rgba(255, 0, 0, 0.85);
+    }
+
+    .blood-header {
+      color: var(--blood-bright);
+      text-shadow:
+        0 2px 0 #590000,
+        0 6px 15px rgba(255, 0, 0, 0.92),
+        -2px 0 2px rgba(0, 255, 255, 0.38),
+        2px 0 2px rgba(255, 0, 0, 0.82);
+      animation: neonFlicker 6s infinite;
+    }
+
+    @keyframes neonFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        filter: brightness(1.05);
+      }
+      20%, 24%, 55% {
+        opacity: 0.42;
+        filter: brightness(0.58);
+      }
+      22% {
+        opacity: 0.14;
+      }
+    }
+
+    /* Animated SVG Blood Drips under Title */
+    .drip-path {
+      animation: bloodOozing 7s infinite ease-in-out;
+      transform-origin: top center;
+    }
+    .drip-path:nth-child(2) { animation-delay: 1.5s; animation-duration: 8.5s; }
+    .drip-path:nth-child(3) { animation-delay: 3.1s; animation-duration: 6.2s; }
+    .drip-path:nth-child(4) { animation-delay: 0.7s; animation-duration: 9s; }
+    .drip-path:nth-child(5) { animation-delay: 2.4s; animation-duration: 7.4s; }
+
+    @keyframes bloodOozing {
+      0%, 100% { transform: scaleY(0.85); }
+      50% { transform: scaleY(1.25); }
+    }
+
+    /* Violent Horizontal Screen-Tear Glitch */
+    .screen-tear {
+      animation: violentTear 0.22s steps(2) infinite;
+    }
+
+    @keyframes violentTear {
+      0% {
+        transform: translate(0, 0) skewX(0deg);
+        filter: hue-rotate(0deg) contrast(1.2);
+      }
+      25% {
+        transform: translate(-12px, 3px) skewX(-6deg);
+        clip-path: inset(15% 0 45% 0);
+        filter: hue-rotate(45deg) contrast(2.2) invert(0.08);
+      }
+      50% {
+        transform: translate(14px, -4px) skewX(8deg);
+        clip-path: inset(52% 0 12% 0);
+      }
+      75% {
+        transform: translate(-8px, -2px) skewX(-4deg);
+        clip-path: inset(8% 0 70% 0);
+        filter: invert(0.15) contrast(2.5);
+      }
+      100% {
+        transform: translate(6px, 2px) skewX(3deg);
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    /* Brutalist Blood-Stained Timer Boxes with Cracked Glass */
+    .doom-box {
+      position: relative;
+      background: linear-gradient(180deg, rgba(24, 2, 2, 0.92) 0%, rgba(7, 0, 0, 0.98) 100%);
+      border: 1px solid #590000;
+      box-shadow:
+        0 0 25px rgba(140, 0, 0, 0.35),
+        inset 0 0 24px rgba(120, 0, 0, 0.45);
+      overflow: hidden;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .doom-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #ff0808, #700000, #ff0808, transparent);
+      opacity: 0.85;
+    }
+
+    .doom-box:hover {
+      border-color: #ff0808;
+      box-shadow:
+        0 0 35px rgba(255, 0, 0, 0.55),
+        inset 0 0 30px rgba(180, 0, 0, 0.6);
+    }
+
+    .cracked-glass {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.36;
+      mix-blend-mode: screen;
+    }
+
+    /* Lurking Shadow Eyes in Dark Corners */
+    .shadow-eye-cluster {
+      position: fixed;
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0.45;
+      transition: opacity 0.6s ease;
+    }
+
+    .eye-socket {
+      width: 24px;
+      height: 11px;
+      background: radial-gradient(ellipse at center, #3b0000 20%, #090000 90%);
+      border-radius: 50%;
+      border: 1px solid rgba(160, 0, 0, 0.38);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 12px rgba(255, 0, 0, 0.42);
+      animation: eyeBlink 7s infinite;
+    }
+
+    .eye-socket.right {
+      animation-delay: 0.06s;
+    }
+
+    .eye-pupil {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff1111;
+      box-shadow: 0 0 8px #ff0000, 0 0 2px #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 8px;
+      transition: transform 0.08s linear;
+    }
+
+    @keyframes eyeBlink {
+      0%, 46%, 50%, 94%, 98%, 100% {
+        transform: scaleY(1);
+      }
+      48%, 96% {
+        transform: scaleY(0.05);
+      }
+    }
+
+    /* Emergency Containment Switch Styling */
+    .containment-btn {
+      background: repeating-linear-gradient(
+        -45deg,
+        #1a0202,
+        #1a0202 8px,
+        #2b0404 8px,
+        #2b0404 16px
+      );
+      border: 1px solid #8a0000;
+      box-shadow: 0 0 15px rgba(180, 0, 0, 0.35), inset 0 0 10px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 0 8px rgba(255, 0, 0, 0.8);
+      transition: all 0.15s ease;
+    }
+
+    .containment-btn:hover {
+      border-color: #ff1a1a;
+      box-shadow: 0 0 24px rgba(255, 0, 0, 0.7), inset 0 0 12px rgba(150, 0, 0, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .containment-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .containment-btn.armed {
+      background: repeating-linear-gradient(
+        -45deg,
+        #3b0000,
+        #3b0000 8px,
+        #590000 8px,
+        #590000 16px
+      );
+      border-color: #ff2222;
+      color: #ffffff;
+      box-shadow: 0 0 28px rgba(255, 0, 0, 0.85);
+    }
+
+    /* Subliminal 100ms Horror Flash Overlay */
+    #subliminal-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(18, 0, 0, 0.95);
+      display: none;
       align-items: center;
-      height: 100vh;
+      justify-content: center;
+      pointer-events: none;
+      padding: 1.5rem;
+      text-align: center;
     }
-    h1 {
-      font-size: 2.5em;
-      margin-bottom: 20px;
-      text-shadow: 2px 2px 10px #ff0000;
+
+    #subliminal-flash.active {
+      display: flex;
     }
-    #countdown {
-      font-size: 2em;
-      color: #fff;
-      text-shadow: 2px 2px 15px #ff0000;
-      max-width: 90%;
-      word-wrap: break-word;
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
     }
-    .warning {
-      font-size: 1.2em;
-      margin-top: 30px;
-      color: #ff4444;
-      animation: blink 1s infinite;
+    ::-webkit-scrollbar-track {
+      background: #030000;
     }
-    @keyframes blink {
-      0% { opacity: 1; }
-      50% { opacity: 0; }
-      100% { opacity: 1; }
-    }
-    /* Mobile responsiveness */
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 1.8em;
-      }
-      #countdown {
-        font-size: 1.4em;
-      }
-      .warning {
-        font-size: 1em;
-      }
+    ::-webkit-scrollbar-thumb {
+      background: #4a0000;
     }
   </style>
 </head>
-<body>
-  <h1>☠️ COUNTDOWN TO EDEXCEL IAL IT UNIT 3 ☠️</h1>
-  <div id="countdown"></div>
-  <div class="warning">⚠️ Your fate is sealed... ⚠️</div>
+<body class="flex flex-col justify-between min-h-screen">
+
+  <!-- Atmospheric Layers -->
+  <div class="vignette-overlay"></div>
+  <div class="scanlines"></div>
+  <div class="film-grain"></div>
+  <div id="cursor-aura"></div>
+
+  <!-- Subliminal Horror Flash (100ms bursts) -->
+  <div id="subliminal-flash">
+    <div id="subliminal-text" class="font-nosifer text-3xl sm:text-5xl md:text-7xl text-red-600 tracking-widest chromatic-text uppercase">
+      YOUR FATE IS SEALED
+    </div>
+  </div>
+
+  <!-- Lurking Shadow Eyes in Corners -->
+  <div class="shadow-eye-cluster top-5 left-5 hidden sm:flex gap-3" aria-hidden="true">
+    <div class="eye-socket"><div class="eye-pupil"></div></div>
+    <div class="eye-socket right"><div class="eye-pupil"></div></div>
+  </div>
+
+  <div class="shadow-eye-cluster top-6 right-6 flex gap-3" aria-hidden="true">
+    <div class="eye-socket"><div class="eye-pupil"></div></div>
+    <div class="eye-socket right"><div class="eye-pupil"></div></div>
+  </div>
+
+  <div class="shadow-eye-cluster bottom-24 left-6 hidden md:flex gap-3" aria-hidden="true">
+    <div class="eye-socket"><div class="eye-pupil"></div></div>
+    <div class="eye-socket right"><div class="eye-pupil"></div></div>
+  </div>
+
+  <!-- Top Analog Telemetry & Emergency Containment Controls -->
+  <header class="relative z-30 w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-red-950/70">
+    <div class="flex items-center gap-2.5 text-xs sm:text-sm tracking-widest text-red-500/90">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+      <span>REC // CAM_03 // SERVER_CRYPT_CONTAINMENT</span>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2.5">
+      <!-- Audio Toggle Containment Switch -->
+      <button id="audio-toggle-btn" type="button" class="containment-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold tracking-wider text-red-400 uppercase flex items-center gap-2 cursor-pointer">
+        <span id="audio-led" class="w-2 h-2 rounded-full bg-red-900 border border-red-500"></span>
+        <span id="audio-btn-label">ENABLE HAUNTED AUDIO</span>
+      </button>
+
+      <!-- Manual Glitch / Fate Test Switch -->
+      <button id="glitch-trigger-btn" type="button" class="containment-btn px-3.5 py-2 rounded text-xs sm:text-sm font-bold tracking-wider text-red-400 uppercase cursor-pointer">
+        SEAL YOUR FATE // GLITCH
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Horrific Viewport -->
+  <main id="main-stage" class="relative z-20 flex-1 flex flex-col items-center justify-center w-full max-w-6xl mx-auto px-4 py-6 sm:py-10 text-center">
+
+    <!-- Spec Code Tag -->
+    <div class="mb-3 px-3 py-1 border border-red-900/80 bg-red-950/25 rounded text-xs sm:text-sm tracking-[0.22em] text-red-400 uppercase">
+      SUBJECT: WIT13/01 // IAL INFORMATION TECHNOLOGY UNIT 3 // TARGET: 28 MAY 2027 09:00:00
+    </div>
+
+    <!-- Blood-Dripping Main Title -->
+    <div class="relative w-full max-w-4xl mx-auto mb-6 sm:mb-8">
+      <h1 id="main-title" class="font-wet blood-header text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-wider leading-tight uppercase px-2">
+        COUNTDOWN TO EDEXCEL IAL IT UNIT 3
+      </h1>
+
+      <!-- Dripping Blood SVG Under Header -->
+      <svg class="w-full h-8 sm:h-11 mx-auto -mt-1 pointer-events-none opacity-90" viewBox="0 0 800 50" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="bloodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#b30000" />
+            <stop offset="70%" stop-color="#ff0808" />
+            <stop offset="100%" stop-color="#4a0000" />
+          </linearGradient>
+        </defs>
+        <path class="drip-path" fill="url(#bloodGrad)" d="M95,0 Q100,25 97,38 A4,4 0 1,0 105,38 Q102,25 107,0 Z" />
+        <path class="drip-path" fill="url(#bloodGrad)" d="M235,0 Q240,32 236,44 A4.5,4.5 0 1,0 245,44 Q241,32 246,0 Z" />
+        <path class="drip-path" fill="url(#bloodGrad)" d="M402,0 Q408,22 404,33 A3.5,3.5 0 1,0 411,33 Q407,22 412,0 Z" />
+        <path class="drip-path" fill="url(#bloodGrad)" d="M568,0 Q573,30 569,46 A4.5,4.5 0 1,0 578,46 Q574,30 579,0 Z" />
+        <path class="drip-path" fill="url(#bloodGrad)" d="M705,0 Q709,20 706,31 A3.5,3.5 0 1,0 713,31 Q710,20 714,0 Z" />
+      </svg>
+    </div>
+
+    <!-- High-Anxiety Brutalist Countdown Grid -->
+    <section aria-label="Exam Countdown Timer" class="w-full max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 mb-8">
+      <!-- DAYS -->
+      <div class="doom-box rounded-lg p-3 sm:p-5 flex flex-col items-center justify-center">
+        <svg class="cracked-glass" viewBox="0 0 200 200" preserveAspectRatio="none">
+          <path d="M0,25 L55,70 L35,120 M55,70 L115,95 L160,180 M115,95 L145,40" stroke="#ffffff" stroke-width="1.2" fill="none" />
+        </svg>
+        <span id="cd-days" class="font-vt text-5xl sm:text-6xl md:text-7xl text-white chromatic-text leading-none tracking-tight">000</span>
+        <span class="mt-2 text-xs sm:text-sm tracking-[0.25em] text-red-500 font-bold uppercase">DAYS</span>
+      </div>
+
+      <!-- HOURS -->
+      <div class="doom-box rounded-lg p-3 sm:p-5 flex flex-col items-center justify-center">
+        <svg class="cracked-glass" viewBox="0 0 200 200" preserveAspectRatio="none">
+          <path d="M190,15 L130,65 L155,130 M130,65 L75,85 L20,165" stroke="#ffffff" stroke-width="1.2" fill="none" />
+        </svg>
+        <span id="cd-hours" class="font-vt text-5xl sm:text-6xl md:text-7xl text-white chromatic-text leading-none tracking-tight">00</span>
+        <span class="mt-2 text-xs sm:text-sm tracking-[0.25em] text-red-500 font-bold uppercase">HOURS</span>
+      </div>
+
+      <!-- MINUTES -->
+      <div class="doom-box rounded-lg p-3 sm:p-5 flex flex-col items-center justify-center">
+        <svg class="cracked-glass" viewBox="0 0 200 200" preserveAspectRatio="none">
+          <path d="M25,190 L80,120 L40,60 M80,120 L145,105 L185,30" stroke="#ffffff" stroke-width="1.2" fill="none" />
+        </svg>
+        <span id="cd-minutes" class="font-vt text-5xl sm:text-6xl md:text-7xl text-white chromatic-text leading-none tracking-tight">00</span>
+        <span class="mt-2 text-xs sm:text-sm tracking-[0.25em] text-red-500 font-bold uppercase">MINUTES</span>
+      </div>
+
+      <!-- SECONDS -->
+      <div class="doom-box rounded-lg p-3 sm:p-5 flex flex-col items-center justify-center">
+        <svg class="cracked-glass" viewBox="0 0 200 200" preserveAspectRatio="none">
+          <path d="M10,95 L70,90 L110,155 M70,90 L125,35 L195,70" stroke="#ffffff" stroke-width="1.2" fill="none" />
+        </svg>
+        <span id="cd-seconds" class="font-vt text-5xl sm:text-6xl md:text-7xl text-red-500 chromatic-text leading-none tracking-tight">00</span>
+        <span class="mt-2 text-xs sm:text-sm tracking-[0.25em] text-red-400 font-bold uppercase">SECONDS</span>
+      </div>
+
+      <!-- MILLISECONDS -->
+      <div class="doom-box col-span-2 sm:col-span-1 rounded-lg p-3 sm:p-5 flex flex-col items-center justify-center border-red-700">
+        <svg class="cracked-glass" viewBox="0 0 200 200" preserveAspectRatio="none">
+          <path d="M100,0 L95,75 L45,115 M95,75 L150,125 L130,195 M95,75 L165,45" stroke="#ff6666" stroke-width="1.4" fill="none" />
+        </svg>
+        <span id="cd-ms" class="font-vt text-5xl sm:text-6xl md:text-7xl text-red-600 chromatic-text leading-none tracking-tight">000</span>
+        <span class="mt-2 text-xs sm:text-sm tracking-[0.22em] text-red-300 font-bold uppercase">MILLISECONDS</span>
+      </div>
+    </section>
+
+    <!-- Dynamic Psychological Horror Warning Terminal -->
+    <div class="w-full max-w-3xl mx-auto rounded-lg border border-red-900/90 bg-black/85 p-4 sm:p-5 shadow-[0_0_30px_rgba(140,0,0,0.4)] relative overflow-hidden">
+      <div class="flex items-center justify-between text-[11px] sm:text-xs text-red-500/80 border-b border-red-950 pb-2 mb-3">
+        <span>DATABASE_CORRUPTION // GHOST_IN_THE_MAINFRAME</span>
+        <span id="hex-address" class="font-mono">0xDEAD0003</span>
+      </div>
+
+      <p id="horror-warning" class="font-mono text-base sm:text-xl md:text-2xl text-red-500 font-bold tracking-wider min-h-[2.2em] flex items-center justify-center chromatic-text">
+        ⚠️ Your fate is sealed... ⚠️
+      </p>
+
+      <div id="binary-corrupt-line" class="mt-2 text-[11px] sm:text-xs text-red-800 tracking-[0.2em] truncate">
+        01010011 01000101 01000001 01001100 01000101 01000100 // FATAL_SYSTEM_BREACH
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Live Simulated EKG / Heartbeat Monitor Across Bottom -->
+  <footer class="relative z-30 w-full bg-black/90 border-t border-red-950/90 px-4 py-2">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-3 text-xs tracking-widest text-red-500 shrink-0">
+        <span>CANDIDATE_VITALS:</span>
+        <span id="bpm-readout" class="font-bold text-red-400">142 BPM</span>
+        <span id="vital-status" class="px-1.5 py-0.5 bg-red-950 border border-red-800 text-[10px] text-red-300 rounded">CRITICAL</span>
+      </div>
+      <div class="w-full h-12 relative">
+        <canvas id="ekg-canvas" class="w-full h-full block"></canvas>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    function updateCountdown() {
+    (function () {
+      // ==========================================
+      // 1. TARGET COUNTDOWN LOGIC (May 28, 2027 09:00:00)
+      // ==========================================
       const targetDate = new Date("May 28, 2027 09:00:00").getTime();
-      const now = new Date().getTime();
-      const difference = targetDate - now;
 
-      // Calculate time units
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+      const elDays = document.getElementById("cd-days");
+      const elHours = document.getElementById("cd-hours");
+      const elMinutes = document.getElementById("cd-minutes");
+      const elSeconds = document.getElementById("cd-seconds");
+      const elMs = document.getElementById("cd-ms");
 
-      document.getElementById("countdown").innerHTML =
-        days + " days " + hours + " hours " + minutes + " minutes " + seconds + " seconds remaining";
-    }
+      let lastSecond = -1;
+      let isExamStarted = false;
 
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
+      function pad(num, size) {
+        let s = String(Math.max(0, Math.floor(num)));
+        while (s.length < size) s = "0" + s;
+        return s;
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          isExamStarted = true;
+          elDays.textContent = "000";
+          elHours.textContent = "00";
+          elMinutes.textContent = "00";
+          elSeconds.textContent = "00";
+          elMs.textContent = "000";
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        const ms = diff % 1000;
+
+        elDays.textContent = pad(days, 3);
+        elHours.textContent = pad(hours, 2);
+        elMinutes.textContent = pad(minutes, 2);
+        elSeconds.textContent = pad(seconds, 2);
+        elMs.textContent = pad(ms, 3);
+
+        if (seconds !== lastSecond) {
+          lastSecond = seconds;
+          triggerClockTick();
+        }
+
+        requestAnimationFrame(updateCountdown);
+      }
+
+      // ==========================================
+      // 2. PSYCHOLOGICAL HORROR WARNING CORRUPTER
+      // ==========================================
+      const horrorWarnings = [
+        "⚠️ Your fate is sealed... ⚠️",
+        "THE NETWORK IS WATCHING YOU FAIL",
+        "SQL INJECTION DETECTED IN YOUR MEMORY",
+        "UNIT 3: NO BACKUP. NO RECOVERY.",
+        "SYSTEM BREACH: CANDIDATE SOUL CORRUPTED",
+        "DEADLOCK IN THE EXAM HALL. ZERO ESCAPE.",
+        "THE SERVER CRYPT CLAIMS ANOTHER CANDIDATE",
+        "404: YOUR REVISION NOT FOUND",
+        "THE INVIGILATOR KNOWS WHAT YOU FORGOT"
+      ];
+
+      const subliminalPhrases = [
+        "YOUR FATE IS SEALED",
+        "UNIT 3: NO ESCAPE",
+        "SYSTEM FAILURE",
+        "SUBMIT OR PERISH",
+        "DATA CORRUPTED",
+        "IT IS TOO LATE"
+      ];
+
+      const warningEl = document.getElementById("horror-warning");
+      const hexAddressEl = document.getElementById("hex-address");
+      const binaryLineEl = document.getElementById("binary-corrupt-line");
+      let warningIdx = 0;
+
+      const glitchGlyphs = "ØΔΨΩЖЩ¥§#%&@!?01";
+
+      function scrambleTextToTarget(targetStr) {
+        let iteration = 0;
+        const maxIterations = targetStr.length;
+        const interval = setInterval(() => {
+          warningEl.textContent = targetStr
+            .split("")
+            .map((char, index) => {
+              if (char === " ") return " ";
+              if (index < iteration) return targetStr[index];
+              return glitchGlyphs[Math.floor(Math.random() * glitchGlyphs.length)];
+            })
+            .join("");
+
+          iteration += 0.65;
+          if (iteration >= maxIterations) {
+            warningEl.textContent = targetStr;
+            clearInterval(interval);
+          }
+        }, 32);
+      }
+
+      setInterval(() => {
+        warningIdx = (warningIdx + 1) % horrorWarnings.length;
+        const nextMsg = isExamStarted ? "⚠️ THE NIGHTMARE HAS BEGUN. FATE SEALED. ⚠️" : horrorWarnings[warningIdx];
+        scrambleTextToTarget(nextMsg);
+
+        const randHex = "0x" + Math.floor(Math.random() * 0xffffffff).toString(16).toUpperCase().padStart(8, "0");
+        hexAddressEl.textContent = randHex;
+
+        let binStr = "";
+        for (let i = 0; i < 4; i++) {
+          binStr += Math.floor(Math.random() * 256).toString(2).padStart(8, "0") + " ";
+        }
+        binaryLineEl.textContent = binStr + "// WIT13_CRITICAL_FAULT";
+      }, 4200);
+
+      // ==========================================
+      // 3. SCREEN-TEAR GLITCHES & SUBLIMINAL FLASHES
+      // ==========================================
+      const mainStage = document.getElementById("main-stage");
+      const subliminalOverlay = document.getElementById("subliminal-flash");
+      const subliminalText = document.getElementById("subliminal-text");
+
+      function triggerViolentGlitch(duration = 320) {
+        mainStage.classList.add("screen-tear");
+        triggerMetalShriek(duration / 1000);
+        ekgSpikeTimer = 25;
+
+        setTimeout(() => {
+          mainStage.classList.remove("screen-tear");
+        }, duration);
+      }
+
+      function triggerSubliminalFlash() {
+        subliminalText.textContent = subliminalPhrases[Math.floor(Math.random() * subliminalPhrases.length)];
+        subliminalOverlay.classList.add("active");
+        triggerGhostBansheeWhisper();
+
+        setTimeout(() => {
+          subliminalOverlay.classList.remove("active");
+        }, 105);
+      }
+
+      setInterval(() => {
+        if (Math.random() < 0.45) {
+          triggerViolentGlitch(220 + Math.random() * 200);
+        }
+        if (Math.random() < 0.30) {
+          setTimeout(triggerSubliminalFlash, 180);
+        }
+      }, 6400);
+
+      document.getElementById("glitch-trigger-btn").addEventListener("click", () => {
+        triggerViolentGlitch(480);
+        setTimeout(triggerSubliminalFlash, 140);
+        flatlineTimer = 65;
+        triggerFlatlineTone();
+      });
+
+      // ==========================================
+      // 4. CURSOR FLASHLIGHT AURA & TRACKING EYES
+      // ==========================================
+      const cursorAura = document.getElementById("cursor-aura");
+      const pupils = document.querySelectorAll(".eye-pupil");
+
+      function updateEyeTracking(clientX, clientY) {
+        cursorAura.style.left = clientX + "px";
+        cursorAura.style.top = clientY + "px";
+
+        pupils.forEach((pupil) => {
+          const rect = pupil.parentElement.getBoundingClientRect();
+          const eyeCenterX = rect.left + rect.width / 2;
+          const eyeCenterY = rect.top + rect.height / 2;
+          const angle = Math.atan2(clientY - eyeCenterY, clientX - eyeCenterX);
+          const maxOffsetX = 6;
+          const maxOffsetY = 2;
+          const offsetX = Math.cos(angle) * maxOffsetX;
+          const offsetY = Math.sin(angle) * maxOffsetY;
+          pupil.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        });
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        updateEyeTracking(e.clientX, e.clientY);
+      });
+
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) {
+          updateEyeTracking(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      // ==========================================
+      // 5. HAUNTED CATHEDRAL & CRYPT WEB AUDIO ENGINE
+      // ==========================================
+      let audioCtx = null;
+      let audioEnabled = false;
+      let masterGain = null;
+      let cathedralReverb = null;
+      let sharedPinkNoise = null;
+      let sharedWhiteNoise = null;
+      let hauntedNodes = [];
+      let heartbeatTimer = null;
+      let musicBoxTimer = null;
+      let bansheeTimer = null;
+
+      const audioToggleBtn = document.getElementById("audio-toggle-btn");
+      const audioBtnLabel = document.getElementById("audio-btn-label");
+      const audioLed = document.getElementById("audio-led");
+
+      // Long 4.2-second cathedral/crypt impulse response for deep haunted tail
+      function createCathedralImpulse(ctx, duration = 4.2, decay = 2.6) {
+        const length = Math.floor(ctx.sampleRate * duration);
+        const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+          }
+        }
+        return impulse;
+      }
+
+      // Reusable 4-second pink noise buffer for eerie spectral wind & ghost choir breath
+      function createPinkNoiseBuffer(ctx) {
+        const length = ctx.sampleRate * 4;
+        const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+        const output = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.05;
+          b6 = white * 0.115926;
+        }
+        return buffer;
+      }
+
+      function createWhiteNoiseBuffer(ctx) {
+        const length = ctx.sampleRate * 3;
+        const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        return buffer;
+      }
+
+      function createDistortionCurve(amount = 80) {
+        const samples = 44100;
+        const curve = new Float32Array(samples);
+        const deg = Math.PI / 180;
+        for (let i = 0; i < samples; i++) {
+          const x = (i * 2) / samples - 1;
+          curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+        }
+        return curve;
+      }
+
+      // 1) Haunted Cathedral Pipe Organ & Spectral Ghost Choir Pad
+      function startHauntedOrganAndChoir() {
+        stopHauntedSoundscape();
+        if (!audioCtx || !masterGain) return;
+
+        const now = audioCtx.currentTime;
+
+        // Haunted D-minor / diminished cathedral organ stops (D1, A1, D2, F2, Ab2, C#3)
+        const organStops = [
+          { freq: 36.71, type: "sawtooth", gain: 0.065, lfoRate: 0.07, detune: -6 },
+          { freq: 55.00, type: "triangle", gain: 0.055, lfoRate: 0.11, detune: 5 },
+          { freq: 73.42, type: "sawtooth", gain: 0.045, lfoRate: 0.13, detune: -9 },
+          { freq: 87.31, type: "sine",     gain: 0.050, lfoRate: 0.09, detune: 7 },
+          { freq: 103.83, type: "triangle", gain: 0.040, lfoRate: 0.15, detune: -12 }, // Tritone Ab2
+          { freq: 138.59, type: "sine",     gain: 0.032, lfoRate: 0.17, detune: 11 }   // Diminished C#3
+        ];
+
+        organStops.forEach((stop) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+          const vibratoLfo = audioCtx.createOscillator();
+          const vibratoDepth = audioCtx.createGain();
+          const swellLfo = audioCtx.createOscillator();
+          const swellDepth = audioCtx.createGain();
+
+          osc.type = stop.type;
+          osc.frequency.setValueAtTime(stop.freq, now);
+          osc.detune.setValueAtTime(stop.detune, now);
+
+          // Warped tape / aging organ bellows pitch drift
+          vibratoLfo.type = "sine";
+          vibratoLfo.frequency.setValueAtTime(stop.lfoRate, now);
+          vibratoDepth.gain.setValueAtTime(1.8, now);
+
+          // Slow ghostly volume swell
+          swellLfo.type = "sine";
+          swellLfo.frequency.setValueAtTime(stop.lfoRate * 0.65, now);
+          swellDepth.gain.setValueAtTime(stop.gain * 0.45, now);
+
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(340, now);
+          filter.Q.setValueAtTime(2.5, now);
+
+          gain.gain.setValueAtTime(stop.gain, now);
+
+          vibratoLfo.connect(vibratoDepth);
+          vibratoDepth.connect(osc.frequency);
+
+          swellLfo.connect(swellDepth);
+          swellDepth.connect(gain.gain);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+          gain.connect(cathedralReverb);
+
+          osc.start(now);
+          vibratoLfo.start(now);
+          swellLfo.start(now);
+
+          hauntedNodes.push(osc, vibratoLfo, swellLfo);
+        });
+
+        // 2) Formant-Filtered Spectral Ghost Choir ("Ooooh / Aaaah" hollow choir pad)
+        const choirFreqs = [146.83, 174.61, 207.65, 293.66]; // D3, F3, Ab3, D4
+        choirFreqs.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.detune.setValueAtTime(i % 2 === 0 ? -14 : 14, now);
+
+          // Dual formant bandpass filters to mimic hollow spectral voices
+          const formant1 = audioCtx.createBiquadFilter();
+          formant1.type = "bandpass";
+          formant1.frequency.setValueAtTime(320 + i * 35, now); // "Oo" vowel formant
+          formant1.Q.setValueAtTime(7.5, now);
+
+          const formant2 = audioCtx.createBiquadFilter();
+          formant2.type = "bandpass";
+          formant2.frequency.setValueAtTime(780 + i * 45, now); // "Ah" upper ghost formant
+          formant2.Q.setValueAtTime(8.5, now);
+
+          const choirGain = audioCtx.createGain();
+          choirGain.gain.setValueAtTime(0.022, now);
+
+          // Slow vowel morph LFO
+          const vowelLfo = audioCtx.createOscillator();
+          const vowelDepth = audioCtx.createGain();
+          vowelLfo.type = "sine";
+          vowelLfo.frequency.setValueAtTime(0.08 + i * 0.02, now);
+          vowelDepth.gain.setValueAtTime(95, now);
+
+          vowelLfo.connect(vowelDepth);
+          vowelDepth.connect(formant1.frequency);
+
+          osc.connect(formant1);
+          osc.connect(formant2);
+          formant1.connect(choirGain);
+          formant2.connect(choirGain);
+          choirGain.connect(cathedralReverb);
+
+          osc.start(now);
+          vowelLfo.start(now);
+          hauntedNodes.push(osc, vowelLfo);
+        });
+
+        // 3) Continuous Haunted Crypt Wind Loop
+        if (sharedPinkNoise) {
+          const windSource = audioCtx.createBufferSource();
+          windSource.buffer = sharedPinkNoise;
+          windSource.loop = true;
+
+          const windFilter = audioCtx.createBiquadFilter();
+          windFilter.type = "bandpass";
+          windFilter.frequency.setValueAtTime(260, now);
+          windFilter.Q.setValueAtTime(4.5, now);
+
+          const windLfo = audioCtx.createOscillator();
+          const windDepth = audioCtx.createGain();
+          windLfo.type = "sine";
+          windLfo.frequency.setValueAtTime(0.14, now);
+          windDepth.gain.setValueAtTime(140, now);
+
+          const windGain = audioCtx.createGain();
+          windGain.gain.setValueAtTime(0.18, now);
+
+          windLfo.connect(windDepth);
+          windDepth.connect(windFilter.frequency);
+
+          windSource.connect(windFilter);
+          windFilter.connect(windGain);
+          windGain.connect(cathedralReverb);
+
+          windSource.start(now);
+          windLfo.start(now);
+          hauntedNodes.push(windSource, windLfo);
+        }
+      }
+
+      function stopHauntedSoundscape() {
+        hauntedNodes.forEach((node) => {
+          try {
+            if (typeof node.stop === "function") node.stop();
+          } catch (e) {}
+        });
+        hauntedNodes = [];
+      }
+
+      // 2) Winding-Down Haunted Music Box Lullaby Loop
+      // Plays an eerie minor-key lullaby motif (D5 - F5 - E5 - Ab5 - G5 - F5 - E5 - C#5) with pitch sag
+      const hauntedLullabyNotes = [
+        587.33, // D5
+        698.46, // F5
+        659.25, // E5
+        830.61, // Ab5 (eerie tritone tension)
+        783.99, // G5
+        698.46, // F5
+        659.25, // E5
+        554.37  // C#5 (haunted harmonic minor resolution)
+      ];
+      let lullabyStep = 0;
+
+      function scheduleHauntedMusicBoxLoop() {
+        if (musicBoxTimer) clearTimeout(musicBoxTimer);
+
+        function playNextMusicBoxNote() {
+          if (!audioEnabled || !audioCtx) return;
+
+          const now = audioCtx.currentTime;
+          const freq = hauntedLullabyNotes[lullabyStep % hauntedLullabyNotes.length];
+          lullabyStep++;
+
+          // Bell/celesta tine fundamental + inharmonic metallic overtone
+          const tine1 = audioCtx.createOscillator();
+          const tine2 = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+
+          tine1.type = "sine";
+          tine1.frequency.setValueAtTime(freq, now);
+          // Slight sickening pitch bend as the old spring struggles
+          tine1.frequency.exponentialRampToValueAtTime(freq * 0.965, now + 1.45);
+
+          tine2.type = "triangle";
+          tine2.frequency.setValueAtTime(freq * 2.99, now); // Chime harmonic
+          tine2.frequency.exponentialRampToValueAtTime(freq * 2.88, now + 0.9);
+
+          noteGain.gain.setValueAtTime(0.0008, now);
+          noteGain.gain.linearRampToValueAtTime(0.068, now + 0.015);
+          noteGain.gain.exponentialRampToValueAtTime(0.0005, now + 1.65);
+
+          tine1.connect(noteGain);
+          tine2.connect(noteGain);
+          noteGain.connect(cathedralReverb);
+
+          tine1.start(now);
+          tine2.start(now);
+          tine1.stop(now + 1.7);
+          tine2.stop(now + 1.7);
+
+          // Irregular slowing tempo like an antique music box losing tension
+          const pauseBonus = lullabyStep % 8 === 0 ? 1800 : 0;
+          const nextStepDelay = 620 + (lullabyStep % 8) * 55 + Math.random() * 140 + pauseBonus;
+          musicBoxTimer = setTimeout(playNextMusicBoxNote, nextStepDelay);
+        }
+
+        musicBoxTimer = setTimeout(playNextMusicBoxNote, 900);
+      }
+
+      // 3) Ghostly Banshee Wail & Spectral Breath Whispers
+      function scheduleBansheeWhispers() {
+        if (bansheeTimer) clearTimeout(bansheeTimer);
+
+        function triggerRandomBanshee() {
+          if (!audioEnabled || !audioCtx) return;
+          triggerGhostBansheeWhisper();
+          bansheeTimer = setTimeout(triggerRandomBanshee, 5200 + Math.random() * 5500);
+        }
+
+        bansheeTimer = setTimeout(triggerRandomBanshee, 3400);
+      }
+
+      function triggerGhostBansheeWhisper() {
+        if (!audioEnabled || !audioCtx || !sharedPinkNoise) return;
+        const now = audioCtx.currentTime;
+
+        // Spectral breath sweep through resonant vocal formants
+        const breath = audioCtx.createBufferSource();
+        breath.buffer = sharedPinkNoise;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.Q.value = 11;
+        filter.frequency.setValueAtTime(380, now);
+        filter.frequency.exponentialRampToValueAtTime(1420, now + 0.65);
+        filter.frequency.exponentialRampToValueAtTime(320, now + 1.6);
+
+        const bGain = audioCtx.createGain();
+        bGain.gain.setValueAtTime(0.001, now);
+        bGain.gain.linearRampToValueAtTime(0.24, now + 0.45);
+        bGain.gain.exponentialRampToValueAtTime(0.001, now + 1.65);
+
+        breath.connect(filter);
+        filter.connect(bGain);
+        bGain.connect(cathedralReverb);
+
+        breath.start(now);
+        breath.stop(now + 1.7);
+
+        // Distant trembling ghost soprano sigh
+        const ghostVoice = audioCtx.createOscillator();
+        const vibrato = audioCtx.createOscillator();
+        const vibGain = audioCtx.createGain();
+        const vGain = audioCtx.createGain();
+
+        ghostVoice.type = "sine";
+        ghostVoice.frequency.setValueAtTime(880, now);
+        ghostVoice.frequency.exponentialRampToValueAtTime(587.33, now + 1.45);
+
+        vibrato.type = "sine";
+        vibrato.frequency.value = 6.2;
+        vibGain.gain.value = 22;
+
+        vGain.gain.setValueAtTime(0.001, now);
+        vGain.gain.linearRampToValueAtTime(0.042, now + 0.35);
+        vGain.gain.exponentialRampToValueAtTime(0.0006, now + 1.5);
+
+        vibrato.connect(vibGain);
+        vibGain.connect(ghostVoice.frequency);
+        ghostVoice.connect(vGain);
+        vGain.connect(cathedralReverb);
+
+        ghostVoice.start(now);
+        vibrato.start(now);
+        ghostVoice.stop(now + 1.55);
+        vibrato.stop(now + 1.55);
+      }
+
+      // 4) Irregular Racing Heartbeat synced with EKG
+      function scheduleHeartbeatLoop() {
+        if (heartbeatTimer) clearTimeout(heartbeatTimer);
+
+        function beat() {
+          if (!audioEnabled || !audioCtx) return;
+
+          if (flatlineTimer <= 0) {
+            ekgBeatQueued = true;
+            triggerDoubleThump();
+          }
+
+          const nextDelay = isExamStarted ? 340 : 450 + Math.random() * 240;
+          heartbeatTimer = setTimeout(beat, nextDelay);
+        }
+
+        heartbeatTimer = setTimeout(beat, 350);
+      }
+
+      function triggerDoubleThump() {
+        if (!audioEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        [0, 0.145].forEach((offset, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+
+          const startFreq = idx === 0 ? 74 : 60;
+          osc.frequency.setValueAtTime(startFreq, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(22, now + offset + 0.13);
+
+          const peakGain = idx === 0 ? 0.30 : 0.21;
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.linearRampToValueAtTime(peakGain, now + offset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.16);
+
+          osc.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.18);
+        });
+      }
+
+      function initHorrorAudio() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.85;
+        masterGain.connect(audioCtx.destination);
+
+        cathedralReverb = audioCtx.createConvolver();
+        cathedralReverb.buffer = createCathedralImpulse(audioCtx, 4.2, 2.6);
+
+        const reverbWet = audioCtx.createGain();
+        reverbWet.gain.value = 0.78;
+        cathedralReverb.connect(reverbWet);
+        reverbWet.connect(masterGain);
+
+        sharedPinkNoise = createPinkNoiseBuffer(audioCtx);
+        sharedWhiteNoise = createWhiteNoiseBuffer(audioCtx);
+      }
+
+      // 5) Hollow Grandfather Clock Pendulum Tick-Tock in Cathedral Echo
+      function triggerClockTick() {
+        if (!audioEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const isTock = lastSecond % 2 === 0;
+          const freqs = isTock ? [290, 465] : [345, 538];
+
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = idx === 0 ? "triangle" : "sine";
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.exponentialRampToValueAtTime(f * 0.4, now + 0.065);
+
+            gain.gain.setValueAtTime(idx === 0 ? 0.12 : 0.065, now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.085);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+            gain.connect(cathedralReverb);
+
+            osc.start(now);
+            osc.stop(now + 0.095);
+          });
+        } catch (err) {
+          // Ignore audio interruption errors
+        }
+      }
+
+      // 6) Haunted Violin / Bowed-Metal Shriek during screen-tear glitches
+      function triggerMetalShriek(durationSec = 0.35) {
+        if (!audioEnabled || !audioCtx || !sharedWhiteNoise) return;
+        try {
+          const now = audioCtx.currentTime;
+
+          const carrier = audioCtx.createOscillator();
+          const modulator = audioCtx.createOscillator();
+          const modGain = audioCtx.createGain();
+          const shriekFilter = audioCtx.createBiquadFilter();
+          const shriekGain = audioCtx.createGain();
+
+          carrier.type = "sawtooth";
+          carrier.frequency.setValueAtTime(1320, now);
+          carrier.frequency.exponentialRampToValueAtTime(2480, now + durationSec * 0.4);
+          carrier.frequency.exponentialRampToValueAtTime(880, now + durationSec);
+
+          modulator.type = "square";
+          modulator.frequency.setValueAtTime(97, now);
+          modGain.gain.setValueAtTime(480, now);
+
+          shriekFilter.type = "bandpass";
+          shriekFilter.frequency.setValueAtTime(1950, now);
+          shriekFilter.Q.value = 6.0;
+
+          shriekGain.gain.setValueAtTime(0.001, now);
+          shriekGain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+          shriekGain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+          modulator.connect(modGain);
+          modGain.connect(carrier.frequency);
+          carrier.connect(shriekFilter);
+          shriekFilter.connect(shriekGain);
+          shriekGain.connect(cathedralReverb);
+
+          carrier.start(now);
+          modulator.start(now);
+          carrier.stop(now + durationSec + 0.02);
+          modulator.stop(now + durationSec + 0.02);
+
+          // Static burst
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = sharedWhiteNoise;
+
+          const bandpass = audioCtx.createBiquadFilter();
+          bandpass.type = "bandpass";
+          bandpass.frequency.value = 1750;
+
+          const nGain = audioCtx.createGain();
+          nGain.gain.setValueAtTime(0.14, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+          noise.connect(bandpass);
+          bandpass.connect(nGain);
+          nGain.connect(masterGain);
+
+          noise.start(now);
+          noise.stop(now + durationSec + 0.02);
+        } catch (err) {
+          // Ignore audio interruption errors
+        }
+      }
+
+      // 7) Distorted Flatline Cardiac Monitor Tone
+      function triggerFlatlineTone() {
+        if (!audioEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const subGrowl = audioCtx.createOscillator();
+          const shaper = audioCtx.createWaveShaper();
+          const gain = audioCtx.createGain();
+
+          shaper.curve = createDistortionCurve(60);
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(985, now);
+
+          subGrowl.type = "sawtooth";
+          subGrowl.frequency.setValueAtTime(55, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+          gain.gain.setValueAtTime(0.10, now + 0.78);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+
+          osc.connect(shaper);
+          subGrowl.connect(shaper);
+          shaper.connect(gain);
+          gain.connect(masterGain);
+          gain.connect(cathedralReverb);
+
+          osc.start(now);
+          subGrowl.start(now);
+          osc.stop(now + 1.08);
+          subGrowl.stop(now + 1.08);
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      audioToggleBtn.addEventListener("click", () => {
+        if (!audioCtx) {
+          initHorrorAudio();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        audioEnabled = !audioEnabled;
+        if (audioEnabled) {
+          masterGain.gain.setTargetAtTime(0.85, audioCtx.currentTime, 0.15);
+          startHauntedOrganAndChoir();
+          scheduleHauntedMusicBoxLoop();
+          scheduleBansheeWhispers();
+          scheduleHeartbeatLoop();
+
+          audioToggleBtn.classList.add("armed");
+          audioBtnLabel.textContent = "HAUNTED AUDIO ARMED // MUTE";
+          audioLed.classList.remove("bg-red-900");
+          audioLed.classList.add("bg-red-500", "animate-ping");
+          triggerGhostBansheeWhisper();
+        } else {
+          masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.12);
+          stopHauntedSoundscape();
+          if (heartbeatTimer) clearTimeout(heartbeatTimer);
+          if (musicBoxTimer) clearTimeout(musicBoxTimer);
+          if (bansheeTimer) clearTimeout(bansheeTimer);
+
+          audioToggleBtn.classList.remove("armed");
+          audioBtnLabel.textContent = "ENABLE HAUNTED AUDIO";
+          audioLed.classList.remove("bg-red-500", "animate-ping");
+          audioLed.classList.add("bg-red-900");
+        }
+      });
+
+      // ==========================================
+      // 6. SIMULATED EKG / HEARTBEAT MONITOR CANVAS
+      // ==========================================
+      const ekgCanvas = document.getElementById("ekg-canvas");
+      const ekgCtx = ekgCanvas.getContext("2d");
+      const bpmReadout = document.getElementById("bpm-readout");
+      const vitalStatus = document.getElementById("vital-status");
+
+      let ekgPoints = [];
+      let ekgPhase = 0;
+      let ekgBeatQueued = false;
+      let ekgSpikeTimer = 0;
+      let flatlineTimer = 0;
+
+      function resizeEkgCanvas() {
+        const rect = ekgCanvas.parentElement.getBoundingClientRect();
+        ekgCanvas.width = Math.max(200, Math.floor(rect.width));
+        ekgCanvas.height = Math.max(40, Math.floor(rect.height));
+        ekgPoints = new Array(Math.floor(ekgCanvas.width / 2)).fill(ekgCanvas.height / 2);
+      }
+
+      window.addEventListener("resize", resizeEkgCanvas);
+
+      function renderEkgLoop() {
+        const w = ekgCanvas.width;
+        const h = ekgCanvas.height;
+        const midY = h / 2;
+
+        if (flatlineTimer <= 0 && Math.random() < 0.0012) {
+          flatlineTimer = 50;
+          triggerFlatlineTone();
+        }
+
+        let nextY = midY;
+
+        if (flatlineTimer > 0) {
+          flatlineTimer--;
+          nextY = midY + (Math.random() - 0.5) * 1.2;
+          bpmReadout.textContent = "000 BPM";
+          vitalStatus.textContent = "FLATLINE";
+        } else {
+          if (ekgBeatQueued && ekgPhase === 0) {
+            ekgPhase = 1;
+            ekgBeatQueued = false;
+          }
+
+          if (ekgPhase > 0) {
+            const waveMap = [0, -4, 3, -18, 20, -8, 4, -5, 0];
+            nextY = midY + (waveMap[ekgPhase] || 0);
+            ekgPhase++;
+            if (ekgPhase >= waveMap.length) {
+              ekgPhase = 0;
+            }
+          } else if (ekgSpikeTimer > 0) {
+            ekgSpikeTimer--;
+            nextY = midY + (Math.random() - 0.5) * (h * 0.85);
+            bpmReadout.textContent = "198 BPM";
+            vitalStatus.textContent = "SEALED";
+          } else {
+            nextY = midY + (Math.random() - 0.5) * 2.5;
+            if (Math.random() < 0.04) {
+              const bpm = 136 + Math.floor(Math.random() * 24);
+              bpmReadout.textContent = bpm + " BPM";
+              vitalStatus.textContent = "CRITICAL";
+            }
+          }
+        }
+
+        ekgPoints.push(nextY);
+        if (ekgPoints.length > Math.floor(w / 2)) {
+          ekgPoints.shift();
+        }
+
+        ekgCtx.clearRect(0, 0, w, h);
+
+        ekgCtx.strokeStyle = "rgba(120, 0, 0, 0.25)";
+        ekgCtx.lineWidth = 1;
+        ekgCtx.beginPath();
+        ekgCtx.moveTo(0, midY);
+        ekgCtx.lineTo(w, midY);
+        ekgCtx.stroke();
+
+        ekgCtx.strokeStyle = flatlineTimer > 0 ? "#ffffff" : "#ff1111";
+        ekgCtx.shadowColor = "#ff0000";
+        ekgCtx.shadowBlur = 8;
+        ekgCtx.lineWidth = 2;
+        ekgCtx.beginPath();
+
+        for (let i = 0; i < ekgPoints.length; i++) {
+          const x = i * 2;
+          const y = ekgPoints[i];
+          if (i === 0) {
+            ekgCtx.moveTo(x, y);
+          } else {
+            ekgCtx.lineTo(x, y);
+          }
+        }
+        ekgCtx.stroke();
+        ekgCtx.shadowBlur = 0;
+
+        requestAnimationFrame(renderEkgLoop);
+      }
+
+      window.addEventListener("load", () => {
+        resizeEkgCanvas();
+        updateCountdown();
+        renderEkgLoop();
+      });
+    })();
   </script>
 </body>
 </html>
